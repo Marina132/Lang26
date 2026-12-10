@@ -1,7 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
 public class Pr14 {
-    public static void main(String[] args) {
         //Использование лямбда-выражений для создания переменных, относящихся к функциональному интерфейсу Func1
         /*
         Func1 f = (n) -> 1.0/n;
@@ -94,7 +93,7 @@ public class Pr14 {
         rescheduled.add(newCityIndex, newCity);
         return rescheduled;
 
-         */
+
         Func1 f = (n) -> 1.0/n;
         System.out.println("Значение f: " + f.function(10));
         Func1 f2 = (n) -> 25 + n;
@@ -167,5 +166,66 @@ public class Pr14 {
         };
         System.out.println("Наименьший делитель 12: " + smallestF.func(12));
         System.out.println("Наименьший делитель 11: " + smallestF.func(11));
+
+        // Использование обобщенного функционального интерфейса SomeTest
+        SomeTest<Integer> genericIsFactor = (n, d) -> (n % d) == 0;
+        if (genericIsFactor.test(10, 2)) {
+            System.out.println("2 - делитель 10");
+        }
+        System.out.println();
+
+        SomeTest<Double> doubleIsFactor = (n, d) -> (n % d) == 0;
+        if (doubleIsFactor.test(212.0, 4.0)) {
+            System.out.println("4.0 - делитель 212.0");
+        }
+
+        SomeTest<String> genericStringContains = (a, b) -> a.indexOf(b) != -1;
+        String testString = "Тестовая строка";
+        System.out.println("Проверяемая строка: " + testString);
+        if (genericStringContains.test(testString, "Тест")) {
+            System.out.println("Строка \"Тест\" найдена");
+        } else {
+            System.out.println("Строка \"Тест\" не найдена");
+        }
+        System.out.println();
+        // Передача лямбда-функции в виде параметра метода
+        // Реверсирование строки
+        String inString = "Строка для проверки";
+        String outStr;
+        System.out.println("Входная строка: " + inString);
+        StringFunc reverse = (text) -> {
+            String result = "";
+            for (int i = text.length() - 1; i >= 0; i--)
+                result += text.charAt(i);
+            return result;
+        };
+        outStr = changeStr(reverse, inString);
+        System.out.println("Строка после реверсирования: " + outStr);
+
+        // Инверсия регистра
+        outStr = changeStr((value) -> {
+            String result = "";
+            char ch;
+            for (int i = 0; i < value.length(); i++) {
+                ch = value.charAt(i);
+                if (Character.isUpperCase(ch))
+                    result += Character.toLowerCase(ch);
+                else
+                    result += Character.toUpperCase(ch);
+            }
+            return result;
+        }, inString);
+        System.out.println("Инверсия регистра: " + outStr);
+
+        // Замена пробелов подчёркиваниями
+        outStr = changeStr((value) -> value.replace(' ', '_'), inString);
+        System.out.println("Строка после замены пробелов: " + outStr);
     }
+
+    // Метод принимает лямбда-функцию в качестве первого параметра
+    static String changeStr(StringFunc sf, String s) {
+        return sf.func(s);
+    }
+
+         */
 }
